@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riverbend Volunteer Shift Signup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+      color: white;
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .header p {
+      opacity: 0.9;
+      font-size: 16px;
+    }
+    .shifts {
+      padding: 32px;
+    }
+    .shift-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+      background: #f8fafc;
+    }
+    .shift-card:hover {
+      border-color: #667eea;
+      background: #f0f4ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    }
+    .shift-card.full {
+      opacity: 0.6;
+      background: #f1f1f1;
+    }
+    .shift-info h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 4px;
+    }
+    .shift-info p {
+      color: #718096;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .shift-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      background: #edf2f7;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #4a5568;
+      font-weight: 500;
+    }
+    .badge.warning {
+      background: #fef5e7;
+      color: #7d6608;
+    }
+    .badge.full {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .signup-btn {
+      background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+    .signup-btn:disabled {
+      background: #cbd5e0;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      width: 90%;
+      max-width: 450px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-content h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    .modal-content .shift-detail {
+      background: #f0f4ff;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #4a5568;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      background: #f0f4ff;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .waiver-box {
+      background: #fff5e6;
+      border: 2px solid #f6ad55;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #7c2d12;
+    }
+    .waiver-box h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+    }
+    .waiver-box p {
+      margin: 6px 0;
+      line-height: 1.4;
+    }
+    .checkbox-group {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+      margin-top: 2px;
+    }
+    .checkbox-group label {
+      margin: 0;
+      font-weight: 400;
+      font-size: 13px;
+      color: #7c2d12;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .cancel-btn {
+      flex: 1;
+      background: #edf2f7;
+      color: #4a5568;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .cancel-btn:hover {
+      background: #e2e8f0;
+    }
+    .submit-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+    .submit-btn:disabled {
+      background: #cbd5e0;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .error {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .success {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #15803d;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .loading {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      margin: 0 3px;
+      animation: dots 1.4s infinite;
+    }
+    .loading:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .loading:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+    @keyframes dots {
+      0%, 60%, 100% {
+        opacity: 0.3;
+      }
+      30% {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🥫 Riverbend Volunteer Shifts</h1>
+      <p>Sign up to help us get food to families across three counties</p>
+    </div>
+    <div class="shifts" id="shifts"></div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div id="modal-body">
+        <h2>Sign up for <span id="modal-shift"></span></h2>
+        <div class="shift-detail" id="shift-detail"></div>
+
+        <div id="form-errors"></div>
+
+        <form id="signup-form" onsubmit="submitSignup(event)">
+          <div class="form-group">
+            <label for="name">Your name *</label>
+            <input type="text" id="name" name="name" required placeholder="First and last name">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number (for reminders) *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email (optional)</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+          </div>
+
+          <div class="waiver-box">
+            <h4>Liability Waiver</h4>
+            <p>I agree that Riverbend Food Alliance has explained the volunteer activities and any potential hazards, and I voluntarily assume all risks and agree to hold harmless Riverbend from any claims arising from my participation.</p>
+            <div class="checkbox-group">
+              <input type="checkbox" id="waiver" name="waiver" required>
+              <label for="waiver">I agree to the liability waiver above</label>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="submit-btn" id="submit-btn">Confirm Signup</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="success-state" style="display: none; text-align: center;">
+        <div class="success">
+          <strong>✓ You're all set!</strong>
+          <p style="margin: 8px 0 0 0;">You'll receive a text reminder the day before your shift.</p>
+        </div>
+        <div style="padding: 20px; text-align: center;">
+          <button class="signup-btn" onclick="closeModal(); location.reload();">Sign up for another shift</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const shifts = [
+      {
+        id: 1,
+        day: "Tuesday",
+        time: "9 AM – 12 PM",
+        location: "Warehouse sort",
+        address: "2847 Industrial Pkwy",
+        need: 8,
+        taken: 3,
+        minAge: 14,
+      },
+      {
+        id: 2,
+        day: "Tuesday",
+        time: "1 PM – 4 PM",
+        location: "Warehouse sort",
+        address: "2847 Industrial Pkwy",
+        need: 6,
+        taken: 6,
+        minAge: 14,
+      },
+      {
+        id: 3,
+        day: "Thursday",
+        time: "9 AM – 12 PM",
+        location: "Warehouse sort",
+        address: "2847 Industrial Pkwy",
+        need: 8,
+        taken: 1,
+        minAge: 14,
+      },
+      {
+        id: 4,
+        day: "Saturday",
+        time: "8 AM – 11 AM",
+        location: "Mobile pantry — Ellis route",
+        address: "Departs from 2847 Industrial Pkwy",
+        need: 12,
+        taken: 5,
+        minAge: 18,
+      },
+      {
+        id: 5,
+        day: "Saturday",
+        time: "9 AM – 1 PM",
+        location: "Warehouse public drop-off",
+        address: "2847 Industrial Pkwy",
+        need: 4,
+        taken: 2,
+        minAge: 16,
+      },
+    ];
+
+    let selectedShift = null;
+
+    function render() {
+      document.getElementById("shifts").innerHTML = shifts
+        .map((s) => {
+          const full = s.taken >= s.need;
+          const spotsLeft = s.need - s.taken;
+          const spotBadgeClass = full ? "full" : spotsLeft <= 2 ? "warning" : "";
+
+          return `
+          <div class="shift-card ${full ? "full" : ""}">
+            <div class="shift-info">
+              <h3>${s.day} · ${s.time}</h3>
+              <p>${s.location}</p>
+              <div class="shift-meta">
+                <span class="badge ${spotBadgeClass}">
+                  ${full ? "Shift Full" : `${spotsLeft} of ${s.need} spots open`}
+                </span>
+                <span class="badge">Min. age ${s.minAge}+</span>
+              </div>
+            </div>
+            <button class="signup-btn" ${full ? "disabled" : ""} onclick="openModal(${s.id})">
+              ${full ? "Full" : "Sign up"}
+            </button>
+          </div>`;
+        })
+        .join("");
+    }
+
+    function openModal(id) {
+      selectedShift = shifts.find((s) => s.id === id);
+      document.getElementById("modal-shift").textContent = `${selectedShift.day}, ${selectedShift.time}`;
+      document.getElementById("shift-detail").innerHTML = `
+        <strong>${selectedShift.location}</strong><br>
+        ${selectedShift.address}<br><br>
+        <em style="font-size: 12px; color: #2c5aa0;">You'll receive a text reminder the day before your shift.</em>
+      `;
+      document.getElementById("form-errors").innerHTML = "";
+      document.getElementById("signup-form").style.display = "block";
+      document.getElementById("success-state").style.display = "none";
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+      document.getElementById("signup-form").reset();
+      selectedShift = null;
+    }
+
+    function submitSignup(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const waiver = document.getElementById("waiver").checked;
+      const submitBtn = document.getElementById("submit-btn");
+
+      const errorsDiv = document.getElementById("form-errors");
+      errorsDiv.innerHTML = "";
+
+      if (!name || !phone || !waiver) {
+        errorsDiv.innerHTML = `<div class="error">Please fill out all required fields and agree to the waiver.</div>`;
+        return;
+      }
+
+      // Simple phone validation
+      const phoneDigits = phone.replace(/\D/g, "");
+      if (phoneDigits.length < 10) {
+        errorsDiv.innerHTML = `<div class="error">Please enter a valid phone number.</div>`;
+        return;
+      }
+
+      // Disable button and show loading state
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Confirming";
+
+      // Simulate saving to Airtable (in real version, this would POST to Google Apps Script)
+      setTimeout(() => {
+        selectedShift.taken += 1;
+
+        // Show success state
+        document.getElementById("signup-form").style.display = "none";
+        document.getElementById("success-state").style.display = "block";
+
+        // Log to console (for demo purposes)
+        console.log("Signup recorded:", {
+          name,
+          phone,
+          email,
+          shift: `${selectedShift.day} ${selectedShift.time}`,
+          location: selectedShift.location,
+          timestamp: new Date().toISOString(),
+        });
+
+        // Auto-close after 4 seconds
+        setTimeout(() => {
+          closeModal();
+          render();
+        }, 4000);
+      }, 1200);
+    }
+
+    // Initialize
+    render();
+  </script>
+</body>
+</html>
