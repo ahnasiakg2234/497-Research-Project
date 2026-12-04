@@ -4,7 +4,7 @@
 Suicide is the leading cause of death in new mothers or birthers. While research regarding postpartum health complications is robust, there is a limited amount of research pertaining to maternal death as a result of suicide. Thus the question we beg to answer is, *"How can we predict suicide attempts postpartum based on clinical, self-reported assessments?"*
 
 ## Scope
-To answer this, we must fundamentally challenge the passive, reactive way of screening is
+To answer this, we must fundamentally challenge the passive, reactive way screening is
 performed after birth. Knowing the surge and/or massive drop in hormone levels is prevalent and may affect the way the mental capacity of new mothers, there should be closer and more accessible supervision provided to mothers. 
 
 ## Objectives
